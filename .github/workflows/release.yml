@@ -26,3 +26,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      - name: Publish release
+        run: gh release edit "$env:GITHUB_REF_NAME" --repo aditya-nanda1/studyflow --draft=false --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
