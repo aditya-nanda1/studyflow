@@ -1,0 +1,37 @@
+# StudyFlow
+
+StudyFlow is a local-first Windows study tracker. Subjects, tasks, focus sessions and backups stay in the app's local SQLite database. The optional community leaderboard uses Supabase email/password accounts and shares only a display name and completed session duration when the profile is public. Notes, subjects, tasks and session details remain local.
+
+## Development
+
+1. Install Node.js 20 or newer.
+2. Run `npm install`.
+3. Run `npm run dev` to launch the Vite renderer and Electron shell.
+4. Run `npm run build` to compile the application.
+5. Run `npm run dist` to create a Windows NSIS installer under `release/`.
+
+The SQLite database is created automatically on first launch at Electron's `userData/studyflow.sqlite`. Use Settings → Back up database to choose a backup location.
+
+## Social features and shared accounts
+
+1. Create a Supabase project on its free plan. Free projects currently include 500 MB database space and may pause after a week of inactivity, so the leaderboard can be unavailable until a paused project resumes. See [Supabase pricing](https://supabase.com/pricing).
+2. In the Supabase SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql), then run [`supabase/social_schema.sql`](supabase/social_schema.sql). The second file adds usernames, privacy-aware profiles and stats, friends, groups, invitations, realtime chat, challenges, notifications, achievements, and deduplicated session sync. It also installs row-level security policies and server-side leaderboard/stat functions.
+3. In Project Settings → API, copy the Project URL and the **anon/public** key. Never put a `service_role` key in this app.
+4. Copy `.env.example` to `.env.local`, then fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+5. In Authentication → Providers → Email, turn off **Confirm email** if users should enter immediately without a verification link. This is a Supabase dashboard setting; the desktop app cannot change project authentication policy. In Authentication → URL Configuration, add `studyflow://auth/reset` to the allowed redirect URLs so password recovery returns to the desktop app.
+6. Restart `npm run dev`. Each person must use the same Supabase project URL/key in their `.env.local`, then create an account under Discover Students, Friends, Groups, or Leaderboard. Pick a unique username. Emails and private session notes are never displayed or synced.
+7. Use the social tabs to discover students, send/accept requests, create or join groups, chat in group workspaces, and compare daily, weekly, monthly, all-time, or friends-only totals. Profile → Study statistics visibility controls whether stats appear publicly or to friends. You can upload a PNG/JPG/WebP avatar or group picture (5 MB maximum), or paste an image URL.
+
+Study sessions and notes remain in SQLite. When signed in, completed session IDs are queued locally and uploaded with an idempotent server function when online. The cloud accepts bounded completed records and prevents duplicate uploads; because the desktop client can be modified, client-only offline records cannot be cryptographically proven to reflect real study time. Cloud records are limited to eight hours per session and cannot be future-dated. Group chat uses Supabase Realtime and PostgreSQL persistence.
+
+The personal timer, subjects, tasks, notes, flashcard decks, planner, analytics and SQLite history work without Supabase. Timer state is saved locally and restored after restart. Social pages and account creation need the shared project and an internet connection.
+
+On Windows, `better-sqlite3` must be rebuilt for Electron before the first development launch. Install Visual Studio Build Tools with the **Desktop development with C++** workload, then run `npm run rebuild:native` once. The dev launcher selects an available local port automatically.
+
+## Automatic Windows updates
+
+The installed Windows app checks the public `aditya-nanda1/studyflow` GitHub Releases feed at launch. The first installer with updater support must be installed manually. For each later release, update `version` in `package.json` and `package-lock.json`, commit the change, create a matching `v<version>` tag, and push the tag. The GitHub Actions workflow builds and publishes the NSIS installer and update metadata. Set the repository Actions variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` before publishing; the latter is the client-safe publishable/anon key. Never add a Supabase secret key or `.env.local` to Git.
+
+## Notes
+
+Study sessions are persisted when finished from Focus Room. Flashcards use a simple local review schedule. Planner blocks currently use a one-hour default when created; recurring schedules and richer calendar editing remain future work.
