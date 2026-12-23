@@ -1,9 +1,12 @@
 {
   "name": "studyflow",
-  "version": "1.0.1",
+  "version": "1.0.4",
   "private": true,
   "description": "Local-first student productivity desktop application",
-  "repository": { "type": "git", "url": "https://github.com/aditya-nanda1/studyflow.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aditya-nanda1/studyflow.git"
+  },
   "main": "dist-electron/main.js",
   "scripts": {
     "predev": "npm run build:electron",
@@ -58,7 +61,13 @@
       "target": "nsis",
       "icon": "assets/studyflow.ico"
     },
-    "publish": [{ "provider": "github", "owner": "aditya-nanda1", "repo": "studyflow" }],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "aditya-nanda1",
+        "repo": "studyflow"
+      }
+    ],
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true

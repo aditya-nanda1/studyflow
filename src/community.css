@@ -352,3 +352,303 @@ button:not([class]):hover{background:#252e38;border-color:#465463}
 .group-card-photo{width:35px;height:35px;object-fit:cover;border-radius:10px}.group-cover{display:block;width:min(100%,300px);max-height:120px;object-fit:cover;border-radius:8px;margin-top:10px}.group-edit{display:grid;gap:7px}.weekly-chart{height:45px;display:flex;align-items:end;gap:7px;padding:5px 0}.weekly-chart i{flex:1;height:9px;border-radius:4px 4px 2px 2px;background:#29313b}.weekly-chart i.active{height:100%;background:linear-gradient(0deg,#8b5cf6,#a3e635);box-shadow:0 0 8px #a78bfa22}.achievement-list{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.achievement-list>b{width:100%;font-size:10px}.achievement-list span{display:flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #413661;border-radius:7px;background:#211b2d;color:#d8cbff;font-size:8px}.delete-message{margin-left:7px;padding:2px 5px;border:0;background:transparent;color:#a6b2bf;font-size:8px;cursor:pointer}.delete-message:hover{color:#fb7185}.challenge-row progress{width:100%;height:7px;accent-color:#a3e635}.joined-date{font-size:8px;color:#9ca8b5}
 .file-upload{display:grid;gap:6px;align-items:start;padding:8px;border:1px dashed #3d4654;border-radius:7px;color:#aeb9c7;font-size:9px}.file-upload input{font-size:9px;color:#aeb9c7}.file-upload input::file-selector-button{margin-right:8px;padding:5px 8px;border:1px solid #44405c;border-radius:5px;background:#211b2d;color:#ddd2ff;cursor:pointer}
 @media(max-width:760px){.social-columns{grid-template-columns:1fr}.student-card{flex-wrap:wrap}.student-card>div{min-width:140px}.social-stat-grid{grid-template-columns:repeat(2,1fr)}.group-work-head{align-items:flex-start;gap:10px}.group-metrics{grid-template-columns:1fr 1fr}.social-tabs{scrollbar-width:thin}}
+/* Production readability and frameless desktop chrome */
+.window-drag{-webkit-app-region:drag;padding-right:150px!important}.window-drag>*{-webkit-app-region:no-drag}.window-controls{position:absolute;right:8px;top:8px;height:34px;display:flex;gap:2px;-webkit-app-region:no-drag}.window-controls button{width:42px;height:32px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:#c4cbd3;cursor:pointer}.window-controls button:hover{background:#ffffff12;color:#fff}.window-controls button:last-child:hover{background:#d94b57;color:white}.topbar{position:relative}
+/* A comfortable baseline for controls and dense social views. */
+.app{font-size:14px}.sidebar nav button{min-height:38px;font-size:13px;gap:11px}.sidebar nav button svg{width:18px;height:18px}.workspace{font-size:13px}.workspace small{font-size:11px}.topbar .eyebrow{font-size:11px}.topbar .top-date{font-size:12px}.content button{font-size:13px}.content input,.content textarea,.content select{font-size:14px!important}.panelhead h2,.panel h2{font-size:18px}.panelhead p,.panel p{font-size:13px}.panel small,.panel .empty{font-size:12px}.stat>div{font-size:12px}.stat strong{font-size:24px}.stat small{font-size:11px}.task,.session{font-size:13px}.session small{font-size:11px}.dashboard-week .bar-col strong,.dashboard-week .bar-col small,.dashboard-week .bar-col em,.week-caption{font-size:11px}.upnext-row b,.dashboard-empty b{font-size:13px}.upnext-row small,.dashboard-empty small{font-size:11px}.social-tabs button{font-size:13px}.social-message{font-size:13px}.student-card{gap:12px;padding:15px}.student-card b{font-size:14px}.student-card small{font-size:12px}.student-card>button,.request-row button{font-size:12px}.social-avatar{width:42px;height:42px}.social-avatar.fallback{font-size:15px}.social-section{padding:17px}.social-section h3{font-size:16px}.social-section h3 span{font-size:12px}.request-row{gap:11px;padding:11px 0;font-size:13px}.group-card{padding:17px}.group-card h3{font-size:16px}.group-card p{font-size:13px;min-height:40px}.group-card>small{font-size:12px}.create-group label,.profile-settings label{font-size:12px}.create-group input,.create-group textarea,.profile-settings input,.profile-settings textarea,.profile-settings select,.group-workspace select,.challenge-create input{font-size:14px!important;padding:11px 12px}.profile-stats b{font-size:17px}.profile-stats small{font-size:12px}.social-stat-grid>div b{font-size:17px}.social-stat-grid>div small{font-size:12px}.social-profile-dialog{width:min(680px,calc(100vw - 48px));max-height:calc(100vh - 48px);overflow-y:auto}.group-workspace{min-width:0}.social-columns{grid-template-columns:minmax(0,1.35fr) minmax(260px,.9fr);align-items:start}.chat-messages{max-height:min(52vh,540px);overflow-y:auto;overscroll-behavior:contain}.chat-message{align-items:flex-start;gap:11px}.chat-message p{overflow-wrap:anywhere}.group-work-head{gap:16px;align-items:flex-start}.group-cover{max-width:min(100%,420px);max-height:190px;object-fit:cover;border-radius:10px}.group-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.group-metrics>div{min-width:0}.group-metrics b{font-size:16px}.group-metrics small{font-size:12px}
+@media(max-width:1000px){.social-columns{grid-template-columns:1fr}.window-drag{padding-right:145px!important}.dashboard-grid{grid-template-columns:1fr}}
+/* Align one or many group cards to the content start; keep window chrome in one row. */
+.social-hub .student-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),340px));justify-content:start;align-content:start;align-items:stretch;gap:16px;width:100%;}
+.social-hub .group-card{width:100%;min-height:190px;display:flex;flex-direction:column;align-items:flex-start;}
+.social-hub .group-card>div{margin-top:auto;flex-wrap:wrap;}
+.window-controls{z-index:5;display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-end;width:132px;height:38px;white-space:nowrap;}
+.window-controls button{flex:0 0 42px;min-width:42px;}
+@media(max-width:700px){.social-hub .student-grid{grid-template-columns:1fr;}.window-controls{width:120px}.window-controls button{flex-basis:38px;min-width:38px}}
+/* Keep all profile stats inside the modal instead of forming an overflowing row. */
+.social-profile-dialog{width:min(700px,calc(100vw - 48px))!important;max-width:calc(100vw - 32px);min-width:0;box-sizing:border-box;overflow-x:hidden;}
+.social-profile-dialog .social-stat-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px;width:100%;min-width:0;}
+.social-profile-dialog .social-stat-grid>div{min-width:0;overflow:hidden;text-align:center;overflow-wrap:anywhere;}
+.social-profile-dialog .social-stat-grid>div b{font-size:clamp(14px,2vw,18px);line-height:1.25;}
+.social-profile-dialog .social-stat-grid>div small{font-size:12px;line-height:1.3;}
+.social-profile-dialog .weekly-chart{width:100%;min-width:0;}
+@media(max-width:560px){.social-profile-dialog .social-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+/* Collapsed sidebar: keep the expand control beside, not on top of, the logo. */
+.sidebar.collapsed{width:78px;min-width:78px;padding-left:12px;padding-right:12px;overflow:visible;}
+.sidebar.collapsed .brand{width:52px;justify-content:flex-start;padding-left:0;}
+.sidebar.collapsed .brand .brandicon{width:29px;height:29px;}
+.sidebar.collapsed .brand .collapse{right:-12px;top:4px;z-index:3;}
+.sidebar.collapsed .workspace{justify-content:center;margin-left:0;margin-right:0;padding:7px 4px;}
+.sidebar.collapsed nav button{justify-content:center;padding:0;height:42px;margin:3px 0;}
+.sidebar.collapsed nav button.active:after{right:5px;top:8px;}
+/* Give the collapsed header enough room for a clean logo and separate expand button. */
+.sidebar.collapsed{width:100px;min-width:100px;padding-left:12px;padding-right:12px;}
+.sidebar.collapsed .brand{width:76px;justify-content:flex-start;}
+.sidebar.collapsed .brand .brandicon{flex:none;}
+.sidebar.collapsed .brand .collapse{right:0;top:4px;width:26px;height:26px;}
+.sidebar.collapsed nav button{width:100%;}
+/* Slim collapsed rail; the expand button sits just outside its right edge. */
+.sidebar.collapsed{width:78px;min-width:78px;padding-left:12px;padding-right:12px;overflow:visible;}
+.sidebar.collapsed .brand{width:52px;justify-content:flex-start;padding-left:0;position:relative;}
+.sidebar.collapsed .brand .brandicon{flex:none;width:29px;height:29px;}
+.sidebar.collapsed .brand .collapse{position:absolute;right:-12px;top:4px;width:26px;height:26px;z-index:8;}
+/* Place the sidebar expand control at the outer edge, clear of the brand icon. */
+.sidebar.collapsed .brand .collapse{right:-42px;top:4px;}
+/* Match the marked location just beyond the collapsed sidebar's right edge. */
+.sidebar.collapsed .brand .collapse{right:-52px;top:4px;}
+/* Anchor the existing sidebar toggle to the rail's upper-right edge in both states. */
+.sidebar{position:sticky;}
+.sidebar>.brand{position:static;}
+.sidebar>.brand>.collapse{position:absolute;right:6px;top:17px;z-index:12;margin:0;}
+.sidebar.collapsed>.brand>.collapse{position:absolute;right:6px;top:17px;}
+/* Sidebar toggle placement only: pin it inside the rail at logo height. */
+.sidebar{position:sticky;}
+.sidebar>.brand>.collapse,
+.sidebar.collapsed>.brand>.collapse{position:absolute;top:17px;right:6px;left:auto;transform:none;z-index:12;}
+/* App-shell sidebar control: outside the rail and attached to its moving edge. */
+.app{position:relative;--sidebar-width:238px;}
+.app.sidebar-is-collapsed{--sidebar-width:78px;}
+.app>.sidebar-toggle{position:absolute;left:calc(var(--sidebar-width) + 5px);top:15px;z-index:30;width:26px;height:26px;display:grid;place-items:center;padding:0;border:1px solid #35414d;border-radius:7px;background:linear-gradient(145deg,#1d252d,#14191f);color:#c9d3dc;box-shadow:0 3px 10px #0004;cursor:pointer;transition:left .2s ease,background .15s,border-color .15s,color .15s;}
+.app>.sidebar-toggle:hover{border-color:#a3e63580;background:#202b32;color:#a3e635;}
+.app>.sidebar-toggle:focus-visible{outline:2px solid #a3e635;outline-offset:2px;}
+.sidebar>.brand>.collapse{display:none!important;}
+/* Tighten the collapsed rail and align its shell toggle with the logo centerline. */
+.app.sidebar-is-collapsed{--sidebar-width:70px;}
+.sidebar.collapsed{width:70px;min-width:70px;padding-left:10px;padding-right:10px;}
+.sidebar.collapsed .brand{width:48px;height:34px;}
+.sidebar.collapsed .brand .brandicon{width:29px;height:29px;}
+.app>.sidebar-toggle{top:28px;}
+/* Keep the external rail toggle clickable and flush against the divider. */
+.app>.sidebar-toggle{left:calc(var(--sidebar-width) - 1px);top:32px;-webkit-app-region:no-drag;pointer-events:auto;touch-action:manipulation;}
+.sidebar.collapsed{width:70px;min-width:70px;padding-left:10px;padding-right:10px;}
+.sidebar.collapsed .brand{width:50px;height:38px;justify-content:center;padding:0;}
+.sidebar.collapsed .brand .brandicon{width:35px;height:35px;border-radius:10px;}
+.sidebar:not(.collapsed) .brand>b{font-size:17px;letter-spacing:-.35px;}
+.sidebar:not(.collapsed) nav button{font-size:14px;}
+/* Align the edge-mounted toggle to the centered sidebar logo. */
+.app>.sidebar-toggle{top:23px;}
+/* Preserve a genuinely expanded sidebar at narrow window sizes. */
+@media(max-width:780px){.sidebar:not(.collapsed){width:238px!important;min-width:238px!important;}.sidebar:not(.collapsed) .brand>b,.sidebar:not(.collapsed) .workspace>span:nth-child(2),.sidebar:not(.collapsed) nav button{display:flex!important;}.sidebar:not(.collapsed) .brand>b{display:block!important;}}
+/* Cut a clickable control out of the Electron titlebar drag region. */
+.app>.sidebar-toggle{-webkit-app-region:no-drag!important;pointer-events:auto!important;user-select:none;cursor:pointer;z-index:1000;}
+/* Center the shell toggle vertically on the sidebar edge, clear of the draggable title strip. */
+.app>.sidebar-toggle{top:50%;transform:translateY(-50%);}
+/* Smooth sidebar width changes and keep the attached toggle tracking the edge. */
+.sidebar{transition:width .42s cubic-bezier(.22,.8,.24,1),min-width .42s cubic-bezier(.22,.8,.24,1);}
+.app>.sidebar-toggle{transition:left .42s cubic-bezier(.22,.8,.24,1),top .2s ease,transform .2s ease,background .15s,border-color .15s,color .15s;}
+/* Distinct edge toggle with a slower, soft spring-like rail motion. */
+.sidebar{transition:width .62s cubic-bezier(.16,1,.3,1),min-width .62s cubic-bezier(.16,1,.3,1);}
+.app>.sidebar-toggle{width:30px;height:34px;border-radius:9px;border:1px solid #46515e;background:linear-gradient(160deg,#252e38 0%,#171d24 62%,#12171c 100%);color:#d8e1ea;box-shadow:0 6px 16px #0006,inset 0 1px #ffffff12;transition:left .62s cubic-bezier(.16,1,.3,1),top .2s ease,transform .18s ease,background .2s,border-color .2s,color .2s,box-shadow .2s;}
+.app>.sidebar-toggle::before{content:"";position:absolute;inset:4px auto 4px 0;width:2px;border-radius:0 2px 2px 0;background:linear-gradient(180deg,#c8ff75,#8acb38);opacity:.72;}
+.app>.sidebar-toggle:hover{transform:translateY(-50%) scale(1.07);border-color:#a6df5a;background:linear-gradient(160deg,#303b34,#1a2420 70%,#151c18);color:#c7f780;box-shadow:0 8px 20px #0007,0 0 13px #a3e63524;}
+.app>.sidebar-toggle:active{transform:translateY(-50%) scale(.96);}
+.app>.sidebar-toggle svg{transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+/* Premium split-accent toggle treatment; keeps the same compact arrow control. */
+.app>.sidebar-toggle{width:34px;height:38px;border:1px solid transparent;border-radius:12px;background:linear-gradient(155deg,#252c35 0%,#12171d 72%) padding-box,linear-gradient(145deg,#b7f36b 0%,#708d50 38%,#a78bfa 100%) border-box;color:#edf4e8;box-shadow:0 8px 22px #0008,inset 0 1px #ffffff20;backdrop-filter:blur(12px);}
+.app>.sidebar-toggle::before{inset:7px auto 7px 3px;width:3px;border-radius:4px;background:linear-gradient(180deg,#c7ff78,#a3e635 48%,#a78bfa);opacity:1;}
+.app>.sidebar-toggle::after{content:"";position:absolute;right:5px;bottom:5px;width:4px;height:4px;border-radius:50%;background:#b7f36b;box-shadow:0 0 8px #b7f36b90;opacity:.85;}
+.app>.sidebar-toggle svg{width:18px;height:18px;stroke-width:2.4;filter:drop-shadow(0 1px 3px #0008);}
+.app>.sidebar-toggle:hover{border-color:transparent;background:linear-gradient(155deg,#2d3835 0%,#151d1a 72%) padding-box,linear-gradient(145deg,#d5ff9a,#a3e635 42%,#c3a7ff) border-box;color:#d8ff9d;box-shadow:0 10px 26px #0009,0 0 20px #a3e63527,inset 0 1px #ffffff25;}
+/* Restore the earlier understated toggle button while keeping the longer motion. */
+.app>.sidebar-toggle{width:30px;height:34px;border-radius:9px;border:1px solid #46515e;background:linear-gradient(160deg,#252e38 0%,#171d24 62%,#12171c 100%);color:#d8e1ea;box-shadow:0 6px 16px #0006,inset 0 1px #ffffff12;backdrop-filter:none;}
+.app>.sidebar-toggle::before{inset:4px auto 4px 0;width:2px;border-radius:0 2px 2px 0;background:linear-gradient(180deg,#c8ff75,#8acb38);opacity:.72;}
+.app>.sidebar-toggle::after{display:none;}
+.app>.sidebar-toggle svg{width:17px;height:17px;stroke-width:2;filter:none;}
+.app>.sidebar-toggle:hover{border-color:#a6df5a;background:linear-gradient(160deg,#303b34,#1a2420 70%,#151c18);color:#c7f780;box-shadow:0 8px 20px #0007,0 0 13px #a3e63524;}
+.page-transition{min-height:100%;}
+.content .panel,.content .stat,.content .student-card,.content .group-card,.content button{transition:transform .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease;}
+.content .panel:hover,.content .student-card:hover,.content .group-card:hover{border-color:#3a4551;}
+@media(prefers-reduced-motion:reduce){.page-transition{animation:none!important}.sidebar,.sidebar-toggle,.content *{transition-duration:.01ms!important}}
+/* App-wide readable type scale. */
+.app{font-size:15px;}
+.app :where(p,label,button,input,textarea,select,option){font-size:14px;}
+.app :where(small,.muted,.metadata,.eyebrow,.top-date){font-size:12px;}
+.sidebar nav button{font-size:14px!important;min-height:40px;}
+.workspace,.workspace b{font-size:14px;}
+.workspace small{font-size:12px;}
+.content .panelhead p,.content .panel>p,.content .empty{font-size:14px;line-height:1.5;}
+.content .session small,.content .task small,.content .stat small,.content .week-caption,.content .bar-col small,.content .bar-col em{font-size:12px;}
+.content .stat>div{font-size:13px;}
+.content .stat strong{font-size:25px;}
+.content .dashboard-empty small,.content .upnext-row small{font-size:12px;}
+.social-hub :where(p,small,label,.request-row,.group-card p,.group-card>small,.student-card small,.social-message){font-size:13px;}
+.social-tabs button,.student-card>button,.request-row button{font-size:13px;}
+.social-section h3,.group-card h3{font-size:16px;}
+.dialog :where(p,label,input,textarea,select,button,small){font-size:14px;}
+@media(max-width:700px){.app :where(p,label,button,input,textarea,select,option){font-size:14px;}}
+/* Explicit per-screen type sizing: override the legacy 7–11px page rules. */
+/* Dashboard */
+.dashboard-page .dashboard-kicker{font-size:13px;letter-spacing:1.2px;}
+.dashboard-page .dashboard-hero-copy>p{font-size:16px;line-height:1.55;}
+.dashboard-page .dashboard-actions button{font-size:15px;min-height:46px;}
+.dashboard-page .dashboard-hero-side small{font-size:12px;}
+.dashboard-page .dashboard-hero-side strong{font-size:26px;}
+.dashboard-page .dashboard-hero-side span{font-size:13px;}
+.dashboard-page .stat>div{font-size:14px;}
+.dashboard-page .stat strong{font-size:28px;}
+.dashboard-page .stat small{font-size:13px;}
+.dashboard-page .dashboard-grid .panelhead h2,.dashboard-page .dashboard-recent .panelhead h2{font-size:18px;}
+.dashboard-page .dashboard-grid .panelhead p,.dashboard-page .dashboard-recent .panelhead p{font-size:14px;}
+.dashboard-page .dashboard-week .bar-col strong,.dashboard-page .dashboard-week .bar-col small,.dashboard-page .dashboard-week .bar-col em,.dashboard-page .week-caption{font-size:12px;}
+.dashboard-page .upnext-row b,.dashboard-page .dashboard-empty b{font-size:15px;}
+.dashboard-page .upnext-row small,.dashboard-page .dashboard-empty small,.dashboard-page .dashboard-empty button,.dashboard-page .upnext-empty small{font-size:13px;}
+.dashboard-page .dashboard-recent .session-rich>div b,.dashboard-page .dashboard-recent .session-duration b{font-size:14px;}
+.dashboard-page .dashboard-recent .session-rich>div small,.dashboard-page .dashboard-recent .session-duration small{font-size:12px;}
+/* Focus Room launcher and live timer */
+.focus-start-heading h2{font-size:32px;}
+.focus-start-heading p{font-size:15px;}
+.template-search input,.focus-outline,.focus-create,.focus-tabs button{font-size:15px;}
+.mode-card h3{font-size:18px;}
+.mode-card>p{font-size:14px;line-height:1.5;}
+.mode-time{font-size:13px;}
+.mode-start{font-size:15px;min-height:44px;}
+.focus-start-footer,.focus-start-footer .focus-subject{font-size:13px;}
+.active-focus .eyebrow,.active-focus .timer-note{font-size:13px;}
+.active-focus .active-session-name{font-size:24px;}
+.active-focus>p,.active-focus select,.active-focus .controls button{font-size:15px;}
+.active-focus .clock{font-size:clamp(64px,8vw,96px);}
+/* Planner */
+.content>.panel .panelhead h2,.content>.panel .panelhead button{font-size:18px;}
+.content>.panel .panelhead p{font-size:14px;}
+.content>.panel .task{font-size:15px;min-height:48px;}
+.content>.panel .task small{font-size:13px;}
+.study-editor :where(input,textarea,select,label,button){font-size:15px!important;}
+.study-item :where(b,button){font-size:15px;}
+.study-item small{font-size:13px;}
+/* Session history and analytics */
+.content>.panel .session-rich>div b{font-size:16px;}
+.content>.panel .session-rich>div small{font-size:13px;line-height:1.45;}
+.content>.panel .session-duration b{font-size:15px;}
+.content>.panel .session-duration small{font-size:12px;}
+.content>.panel .week-bars .bar-col :where(strong,small){font-size:13px;}
+/* Form/dialog and social details */
+.dialog :where(h2,p,label,input,textarea,select,button){font-size:15px;}
+.dialog small,.social-stat-grid>div small,.profile-stats small{font-size:13px;}
+.social-hub .social-head h2{font-size:26px;}
+.social-hub .social-tabs button{font-size:14px;}
+.social-hub .student-card b,.social-hub .group-card h3{font-size:17px;}
+.social-hub .student-card small,.social-hub .group-card p,.social-hub .group-card>small,.social-hub .request-row{font-size:14px;}
+/* Study Sessions */
+.main .content>.panel:has(.session-rich) .panelhead h2{font-size:23px!important;line-height:1.3;}
+.main .content>.panel:has(.session-rich) .panelhead p{font-size:15px!important;line-height:1.45;}
+.main .content>.panel .session-rich{min-height:76px;padding:14px 8px;gap:14px;}
+.main .content>.panel .session-rich .session-subject-icon{width:42px;height:42px;}
+.main .content>.panel .session-rich>div b{font-size:18px!important;line-height:1.35;}
+.main .content>.panel .session-rich>div small{font-size:14px!important;line-height:1.5;}
+.main .content>.panel .session-rich .session-duration b{font-size:17px!important;}
+.main .content>.panel .session-rich .session-duration small{font-size:13px!important;}
+/* Subjects */
+.main .content>.subject{min-height:88px;gap:18px;padding:18px 20px;}
+.main .content>.subject .subject-swatch{width:48px;height:48px;}
+.main .content>.subject h2{font-size:21px!important;line-height:1.35;margin:0 0 5px;}
+.main .content>.subject p{font-size:15px!important;line-height:1.45;margin:0;}
+/* Study Sessions page: explicit overrides for the compact legacy row styles. */
+.main .content .session.session-rich{display:grid!important;grid-template-columns:42px minmax(0,1fr) auto!important;align-items:center!important;gap:16px!important;min-height:82px!important;padding:16px 10px!important;}
+.main .content .session.session-rich .session-subject-icon{width:40px!important;height:40px!important;}
+.main .content .session.session-rich>div b{display:block!important;font-size:18px!important;line-height:1.4!important;font-weight:650!important;}
+.main .content .session.session-rich>div small{display:block!important;font-size:14px!important;line-height:1.5!important;margin-top:3px!important;}
+.main .content .session.session-rich .session-duration{min-width:92px;text-align:right;}
+.main .content .session.session-rich .session-duration b{display:block!important;font-size:17px!important;line-height:1.4!important;}
+.main .content .session.session-rich .session-duration small{display:block!important;font-size:13px!important;line-height:1.4!important;margin-top:3px!important;}
+.main .content .panel:has(.session.session-rich)>.panelhead h2{font-size:22px!important;line-height:1.4!important;}
+.main .content .panel:has(.session.session-rich)>.panelhead p{font-size:15px!important;line-height:1.5!important;}
+/* Slightly smaller Study Sessions typography after the readability increase. */
+.main .content .session.session-rich>div b{font-size:16px!important;}
+.main .content .session.session-rich>div small{font-size:13px!important;}
+.main .content .session.session-rich .session-duration b{font-size:15px!important;}
+.main .content .session.session-rich .session-duration small{font-size:12px!important;}
+.main .content .panel:has(.session.session-rich)>.panelhead h2{font-size:20px!important;}
+.main .content .panel:has(.session.session-rich)>.panelhead p{font-size:14px!important;}
+.create-group-dialog{position:relative;display:grid;gap:12px;width:min(560px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;padding:26px!important;text-align:left!important;}
+.create-group-dialog h3{margin:0 34px 4px 0;font-size:22px;}
+.create-group-dialog>input,.create-group-dialog textarea{width:100%;min-width:0;padding:12px 14px;border:1px solid #303a45;border-radius:9px;background:#10151b;color:#e9edf2;font:inherit;font-size:15px;}
+.create-group-dialog textarea{min-height:110px;resize:vertical;}
+.create-group-dialog .file-upload{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border:1px dashed #3a4350;border-radius:9px;color:#b5c0ce;font-size:14px;}
+.create-group-dialog>label:not(.file-upload){display:flex;align-items:center;gap:9px;color:#b5c0ce;font-size:14px;}
+.create-group-dialog>label input{width:auto;accent-color:#a78bfa;}
+.create-group-dialog .dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:4px;}
+.dialog-actions button{min-height:42px;padding:0 16px;}
+.group-work-head .group-cover{display:block;margin-top:14px;}
+.group-work-head .group-icon:has(+h2){vertical-align:middle;}
+.chat-empty{display:grid;place-items:center;min-height:180px;margin:0;color:#9aa7b6;text-align:center;font-size:14px;}
+.group-members-empty{padding:12px 0;color:#9aa7b6;font-size:14px;}
+@media(max-width:760px){.create-group-dialog{padding:20px!important}.social-columns{grid-template-columns:minmax(0,1fr)!important}.group-metrics{grid-template-columns:1fr}.student-card{flex-wrap:wrap}.student-card>div{min-width:150px}.group-work-head{flex-wrap:wrap}.group-work-head>div:last-child{display:flex;gap:8px;}}
+@keyframes study-card-arrive{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes study-dialog-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes study-icon-pop{0%{transform:scale(.82) rotate(-8deg)}65%{transform:scale(1.08) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+.page-transition>.panel,.page-transition>.hero,.page-transition>.dashboard-grid,.page-transition>.focus-start,.page-transition>.social-hub{animation:study-card-arrive .38s cubic-bezier(.2,.75,.25,1);}
+.page-transition .stat,.page-transition .mode-card,.page-transition .student-card,.page-transition .group-card,.page-transition .session,.page-transition .rank-row{animation:study-card-arrive .38s cubic-bezier(.2,.75,.25,1);}
+.page-transition .stat:nth-child(2),.page-transition .mode-card:nth-child(2),.page-transition .student-card:nth-child(2),.page-transition .group-card:nth-child(2),.page-transition .session:nth-child(2),.page-transition .rank-row:nth-child(2){animation-delay:.045s;}
+.page-transition .stat:nth-child(3),.page-transition .mode-card:nth-child(3),.page-transition .student-card:nth-child(3),.page-transition .group-card:nth-child(3),.page-transition .session:nth-child(3),.page-transition .rank-row:nth-child(3){animation-delay:.09s;}
+.page-transition .stat:nth-child(4),.page-transition .mode-card:nth-child(4),.page-transition .student-card:nth-child(4),.page-transition .group-card:nth-child(4),.page-transition .session:nth-child(4),.page-transition .rank-row:nth-child(4){animation-delay:.135s;}
+.content button:not(:disabled){transition:transform .2s cubic-bezier(.2,.75,.25,1),box-shadow .2s ease,border-color .2s ease,background-color .2s ease,color .2s ease;}
+.content button:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 5px 14px #0003;}
+.content button:not(:disabled):active{transform:translateY(0) scale(.98);}
+.sidebar nav button svg,.mode-icon,.group-icon,.social-avatar{transition:transform .24s cubic-bezier(.2,.75,.25,1),filter .24s ease;}
+.sidebar nav button:hover svg,.mode-card:hover .mode-icon,.group-card:hover .group-icon{transform:scale(1.1) rotate(-4deg);filter:drop-shadow(0 0 7px currentColor);}
+.mode-card:hover,.student-card:hover,.group-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0004;}
+.overlay>.dialog{animation:study-dialog-pop .24s cubic-bezier(.2,.75,.25,1);}
+.social-avatar:not(.fallback){animation:study-icon-pop .35s cubic-bezier(.2,.75,.25,1);}
+@media(prefers-reduced-motion:reduce){.page-transition>.panel,.page-transition>.hero,.page-transition>.dashboard-grid,.page-transition>.focus-start,.page-transition>.social-hub,.page-transition .stat,.page-transition .mode-card,.page-transition .student-card,.page-transition .group-card,.page-transition .session,.page-transition .rank-row,.overlay>.dialog,.social-avatar:not(.fallback){animation:none!important}.content button:not(:disabled):hover,.mode-card:hover,.student-card:hover,.group-card:hover{transform:none!important}.sidebar nav button svg,.mode-icon,.group-icon,.social-avatar{transition:none!important}}
+body:has(.study-cursor) .app,body:has(.study-cursor) .app *:not(input):not(textarea){cursor:none!important;}
+body:has(.study-cursor) .app input,body:has(.study-cursor) .app textarea{cursor:text!important;}
+.study-cursor{position:fixed;left:0;top:0;z-index:99999;width:28px;height:28px;display:grid;place-items:center;margin:0;border:1.5px solid #a3e635;border-radius:50%;background:#a3e63512;box-shadow:0 0 12px #a3e63555,inset 0 0 7px #a3e63517;translate:-50% -50%;opacity:0;pointer-events:none;transition:width .18s cubic-bezier(.2,.75,.25,1),height .18s cubic-bezier(.2,.75,.25,1),border-color .18s ease,background .18s ease,box-shadow .18s ease,opacity .12s ease;will-change:transform;}
+.study-cursor.is-visible{opacity:1;}
+.study-cursor>span{width:5px;height:5px;border-radius:50%;background:#c4b5fd;box-shadow:0 0 9px #a78bfa;transition:width .18s ease,height .18s ease,background .18s ease;}
+.study-cursor.is-interactive{width:38px;height:38px;border-color:#a78bfa;background:#a78bfa18;box-shadow:0 0 18px #a78bfa66,inset 0 0 8px #a78bfa16;}
+.study-cursor.is-interactive>span{width:7px;height:7px;background:#a3e635;}
+.study-cursor.is-pressed{width:20px;height:20px;background:#a3e63535;}
+@media(prefers-reduced-motion:reduce){.study-cursor{display:none!important;}}
+.study-cursor,.study-cursor.is-interactive,.study-cursor.is-pressed{width:28px!important;height:36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;translate:0 0;display:block;}
+.study-cursor svg{display:block;width:28px;height:36px;overflow:visible;transform-origin:2px 2px;filter:drop-shadow(0 2px 5px #0008) drop-shadow(0 0 5px #a3e63566);transition:transform .16s cubic-bezier(.2,.75,.25,1),filter .16s ease;}
+.study-cursor .cursor-shape{fill:#a3e635;stroke:#eaffc2;stroke-width:1.15;stroke-linejoin:round;transition:fill .16s ease,stroke .16s ease;}
+.study-cursor .cursor-cutout{fill:#151b22;pointer-events:none;}
+.study-cursor.is-interactive svg{filter:drop-shadow(0 2px 5px #0008) drop-shadow(0 0 8px #a78bfa99);}
+.study-cursor.is-interactive .cursor-shape{fill:#a78bfa;stroke:#eee7ff;}
+.study-cursor.is-pressed svg{transform:scale(.88);}
+@media(prefers-reduced-motion:reduce){.study-cursor svg,.study-cursor .cursor-shape{transition:none!important;}}
+.study-cursor,.study-cursor.is-interactive,.study-cursor.is-pressed{width:20px!important;height:27px!important;display:block!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;translate:0 0;}
+.study-cursor svg{width:20px;height:27px;filter:drop-shadow(0 1px 2px #0009);transition:transform .16s cubic-bezier(.2,.75,.25,1),filter .16s ease;}
+.study-cursor .cursor-outline{fill:#10151b;stroke:#10151b;stroke-width:3.2;stroke-linejoin:round;}
+.study-cursor .cursor-shape{fill:url(#studyflow-cursor-fill);stroke:#f8fbff;stroke-width:1.1;stroke-linejoin:round;transition:fill .16s ease,stroke .16s ease;}
+.study-cursor .cursor-mask{fill:#35444b;stroke:#65e89a;stroke-width:.8;stroke-linejoin:round;filter:drop-shadow(0 0 3px #22c55eaa);}
+.study-cursor .cursor-eye{fill:none;stroke:#bef264;stroke-width:1.2;stroke-linecap:round;filter:drop-shadow(0 0 3px #84cc16) drop-shadow(0 0 5px #22c55e);}
+.study-cursor .cursor-mouth{fill:none;stroke:#202a31;stroke-width:.85;stroke-linecap:round;}
+.study-cursor .cursor-accent{fill:none;stroke:#4ade80;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;transition:stroke .16s ease;}
+.study-cursor.is-interactive svg{filter:drop-shadow(0 1px 2px #0009) drop-shadow(0 0 5px #22c55e88);}
+.study-cursor.is-interactive .cursor-shape{fill:#d4dce0;stroke:#f2f7f8;}
+.study-cursor.is-interactive .cursor-mask{stroke:#a3e635;filter:drop-shadow(0 0 5px #22c55e);}
+.study-cursor.is-interactive .cursor-eye{stroke:#ecfccb;filter:drop-shadow(0 0 4px #a3e635) drop-shadow(0 0 7px #22c55e);}
+.study-cursor.is-interactive .cursor-accent{stroke:#22c55e;}
+.study-cursor.is-pressed svg{transform:scale(.92);}
+.study-cursor,.study-cursor.is-interactive,.study-cursor.is-pressed{width:28px!important;height:28px!important;margin:-14px 0 0 -14px!important;translate:0 0;}
+.study-cursor svg{width:28px;height:28px;overflow:visible;filter:drop-shadow(0 2px 4px #0008) drop-shadow(0 0 4px #3b82f644);transition:transform .16s cubic-bezier(.2,.75,.25,1),filter .16s ease;}
+.study-cursor .shield-outer{fill:url(#shield-metal);stroke:#f1f5f9;stroke-width:.8;}
+.study-cursor .shield-white{fill:#f8fafc;stroke:#dce5ef;stroke-width:.45;}
+.study-cursor .shield-red{fill:#d51f39;stroke:#a9142b;stroke-width:.45;}
+.study-cursor .shield-blue{fill:url(#shield-blue);stroke:#dbeafe;stroke-width:.55;}
+.study-cursor .shield-star{fill:#fff;stroke:#cfe5ff;stroke-width:.25;stroke-linejoin:round;}
+.study-cursor.is-interactive svg{filter:drop-shadow(0 2px 4px #0008) drop-shadow(0 0 8px #3b82f6aa);}
+.study-cursor.is-pressed svg{transform:scale(.9);}
+.study-cursor,.study-cursor.is-interactive,.study-cursor.is-pressed{width:32px!important;height:32px!important;margin:-16px 0 0 -16px!important;}
+.study-cursor svg{width:36px;height:36px;overflow:visible;filter:drop-shadow(0 2px 4px #0008) drop-shadow(0 0 4px #94a8b455);transition:transform .16s cubic-bezier(.2,.75,.25,1),filter .16s ease;}
+.study-cursor .storm-handle{fill:url(#stormbreaker-handle);stroke:#4b3828;stroke-width:.8;stroke-linejoin:round;}
+.study-cursor .storm-grip{fill:#302b26;stroke:#d4bb91;stroke-width:.4;}
+.study-cursor .storm-blade{fill:url(#stormbreaker-steel);stroke:#e5f4fa;stroke-width:.8;stroke-linejoin:round;}
+.study-cursor .storm-edge{fill:none;stroke:#fff;stroke-width:.65;stroke-linecap:round;opacity:.85;}
+.study-cursor .storm-rune{fill:none;stroke:#7dd3fc;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px #38bdf8);}
+.study-cursor .storm-lightning{fill:#67e8f9;stroke:#e0fbff;stroke-width:.5;stroke-linejoin:round;opacity:0;filter:drop-shadow(0 0 3px #38bdf8) drop-shadow(0 0 7px #60a5fa);transform-box:fill-box;transform-origin:center;}
+.study-cursor .storm-lightning-secondary{fill:#a78bfa;filter:drop-shadow(0 0 3px #8b5cf6) drop-shadow(0 0 7px #8b5cf6);}
+.study-cursor.is-interactive svg{filter:drop-shadow(0 2px 4px #0008) drop-shadow(0 0 8px #38bdf877);}
+.study-cursor.is-pressed svg{transform:scale(.92);}
+.study-cursor.is-flashing .storm-lightning{animation:storm-lightning-burst .42s cubic-bezier(.15,.75,.25,1) both;}
+.study-cursor.is-flashing .storm-lightning-secondary{animation-delay:.04s;}
+@keyframes storm-lightning-burst{0%{opacity:0;transform:scale(.45) rotate(-18deg)}18%{opacity:1;transform:scale(1.15) rotate(0)}65%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.35) rotate(8deg)}}
+
+/* Stormbreaker cursor artwork and its click-only lightning burst. */
+.study-cursor,.study-cursor.is-interactive,.study-cursor.is-pressed{width:0!important;height:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;translate:0 0;display:block!important;overflow:visible;}
+.study-cursor .stormbreaker-image{position:absolute;left:-9px;top:-6px;width:48px;height:48px;object-fit:contain;pointer-events:none;user-select:none;filter:brightness(1.35) contrast(1.16) saturate(1.08) drop-shadow(0 2px 4px #000a) drop-shadow(0 0 4px #dff6ffb3) drop-shadow(0 0 9px #79baff99);transition:filter .16s ease;}
+.study-cursor.is-interactive .stormbreaker-image{filter:brightness(1.48) contrast(1.18) saturate(1.12) drop-shadow(0 2px 4px #000a) drop-shadow(0 0 6px #e6f8ffdd) drop-shadow(0 0 12px #79baffcc);}
+.study-cursor.is-pressed .stormbreaker-image{filter:brightness(1.58) contrast(1.2) saturate(1.16) drop-shadow(0 2px 4px #000a) drop-shadow(0 0 7px #e6f8ff) drop-shadow(0 0 14px #67e8f9ee);}
+.study-cursor .storm-flash{position:absolute;left:-18px;top:-18px;width:36px;height:36px;overflow:visible;pointer-events:none;}
+
+

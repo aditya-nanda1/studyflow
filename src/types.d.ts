@@ -1,7 +1,7 @@
 export {};
 type StudyflowOperation=(input:any)=>Promise<any>;
 declare global { interface Window { studyflow: {
- home:()=>Promise<any>; backup:()=>Promise<boolean>; consumeAuthUrl:()=>Promise<string>; notify(title:string,body:string):void; onAuthUrl(callback:(url:string)=>void):()=>void;
+ home:()=>Promise<any>; backup:()=>Promise<boolean>; consumeAuthUrl:()=>Promise<string>; notify(title:string,body:string):void; onAuthUrl(callback:(url:string)=>void):()=>void; window:{control:(action:'minimize'|'toggle-maximize'|'close')=>void;onMaximized:(callback:(maximized:boolean)=>void)=>()=>void};
  subjects:{list:()=>Promise<any[]>;create:StudyflowOperation;update:StudyflowOperation;delete:(id:number)=>Promise<any>;topics:(subjectId:number)=>Promise<any[]>;createTopic:StudyflowOperation;updateTopic:StudyflowOperation;deleteTopic:(id:number)=>Promise<any>};
  tasks:{list:()=>Promise<any[]>;create:StudyflowOperation;update:StudyflowOperation;toggle:(id:number)=>Promise<any>;delete:(id:number)=>Promise<any>};
  sessions:{list:()=>Promise<any[]>;create:StudyflowOperation};sync:{pending:(userId:string)=>Promise<any[]>;complete:(userId:string,sessionId:number)=>Promise<any>};

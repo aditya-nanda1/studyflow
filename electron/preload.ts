@@ -16,5 +16,6 @@ contextBridge.exposeInMainWorld('studyflow', {
   updates:{check:()=>call('updates:check'),onStatus:(callback:(state:{status:string;version?:string;percent?:number;message?:string})=>void)=>{const listener=(_event:Electron.IpcRendererEvent,state:{status:string;version?:string;percent?:number;message?:string})=>callback(state);ipcRenderer.on('studyflow:update-status',listener);return()=>ipcRenderer.removeListener('studyflow:update-status',listener)}},
   backup:()=>call('db:backup'),consumeAuthUrl:()=>call('auth:consume-url'),
   notify:(title:string,body:string)=>ipcRenderer.send('notify',{title,body}),
+  window:{control:(action:'minimize'|'toggle-maximize'|'close')=>ipcRenderer.send('window:control',action),onMaximized:(callback:(maximized:boolean)=>void)=>{const listener=(_event:Electron.IpcRendererEvent,value:boolean)=>callback(value);ipcRenderer.on('studyflow:window-state',listener);return()=>ipcRenderer.removeListener('studyflow:window-state',listener)}},
   onAuthUrl:(callback:(url:string)=>void)=>{const listener=(_event:Electron.IpcRendererEvent,url:string)=>callback(url);ipcRenderer.on('studyflow:auth-url',listener);return()=>ipcRenderer.removeListener('studyflow:auth-url',listener)}
 });
