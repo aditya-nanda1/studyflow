@@ -73,4 +73,4 @@ export const repository={
   setTimerState(input:any){const value=JSON.stringify(input?.state??null);if(value.length>10000)throw new Error('Invalid timer state');return db.prepare('INSERT INTO settings(key,value) VALUES(\'timer_state\',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(value)},
   backup(){return db.backup}
 };
-export function backup(target: string) { db.backup(target); }
+export function backup(target: string) { return db.backup(target); }
