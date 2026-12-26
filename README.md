@@ -4,13 +4,13 @@ StudyFlow is a local-first Windows study tracker. Subjects, tasks, focus session
 
 ## Development
 
-1. Install Node.js 20 or newer.
+1. Install Node.js 20 or newer, Rust stable with the MSVC target, and Visual Studio Build Tools with **Desktop development with C++**.
 2. Run `npm install`.
-3. Run `npm run dev` to launch the Vite renderer and Electron shell.
-4. Run `npm run build` to compile the application.
-5. Run `npm run dist` to create a Windows NSIS installer under `release/`.
+3. Run `npm run dev` to launch the Vite UI in the Tauri desktop shell.
+4. Run `npm test`, `npm run typecheck`, and `cargo test --manifest-path src-tauri/Cargo.toml` before packaging.
+5. Run `npm run tauri:exe` to build the standalone release executable without an installer, or `npm run dist` to create the Windows NSIS installer.
 
-The SQLite database is created automatically on first launch at Electron's `userData/studyflow.sqlite`. Use Settings → Back up database to choose a backup location.
+The Rust backend uses SQLite at `%APPDATA%/studyflow/studyflow.sqlite`, the same location as the existing Electron app. Use Settings → Back up database to choose a backup location. To run the legacy Electron shell during migration, use `npm run dev:electron`; its installer command remains `npm run dist:electron`.
 
 ## Social features and shared accounts
 
@@ -26,11 +26,11 @@ Study sessions and notes remain in SQLite. When signed in, completed session IDs
 
 The personal timer, subjects, tasks, notes, flashcard decks, planner, analytics and SQLite history work without Supabase. Timer state is saved locally and restored after restart. Social pages and account creation need the shared project and an internet connection.
 
-On Windows, `better-sqlite3` must be rebuilt for Electron before the first development launch. Install Visual Studio Build Tools with the **Desktop development with C++** workload, then run `npm run rebuild:native` once. The dev launcher selects an available local port automatically.
+The Tauri release reads the Supabase URL and public anon/publishable key at build time. Packaged users do not need to configure either value. Never expose a Supabase secret/service-role key in the desktop app.
 
 ## Automatic Windows updates
 
-The installed Windows app checks the public `aditya-nanda1/studyflow` GitHub Releases feed at launch. The first installer with updater support must be installed manually. For each later release, update `version` in `package.json` and `package-lock.json`, commit the change, create a matching `v<version>` tag, and push the tag. The GitHub Actions workflow builds and publishes the NSIS installer and update metadata. Set the repository Actions variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` before publishing; the latter is the client-safe publishable/anon key. Never add a Supabase secret key or `.env.local` to Git.
+The current Tauri build does not yet install updates in-app. Until updater signing is configured, users must install each new NSIS release manually. Tauri requires a signing key for updates; keep the private key outside the repository and store it as a protected GitHub Actions secret before enabling updater artifacts. For a release, update `version` in `package.json`, `package-lock.json`, and `src-tauri/tauri.conf.json`, create a matching `v<version>` tag, and push the tag. The GitHub Actions workflow builds and publishes the NSIS installer. Set the repository Actions variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` before publishing; the latter is the client-safe public key. Never add `.env.local` to Git.
 
 ## Notes
 

@@ -17,16 +17,22 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
       - run: npm ci
       - name: Verify release version
         run: node -e "if (process.env.GITHUB_REF_NAME !== 'v' + require('./package.json').version) { console.error('Tag must match package.json version'); process.exit(1) }"
       - name: Build and publish Windows installer
-        run: npm run dist -- --publish always
+        run: npm run dist
         env:
           GH_TOKEN: ${{ github.token }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
-      - name: Publish release
-        run: gh release edit "$env:GITHUB_REF_NAME" --repo aditya-nanda1/studyflow --draft=false --latest
+      - name: Publish installer to GitHub Releases
+        shell: pwsh
+        run: |
+          $installers = @(Get-ChildItem 'src-tauri/target/release/bundle/nsis/*-setup.exe' -File)
+          if ($installers.Count -ne 1) { throw "Expected one NSIS installer, found $($installers.Count)." }
+          gh release create $env:GITHUB_REF_NAME $installers[0].FullName --repo aditya-nanda1/studyflow --generate-notes --latest
         env:
           GH_TOKEN: ${{ github.token }}
