@@ -19,7 +19,8 @@ jobs:
           cache: npm
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
-      - run: npm ci
+      # The Tauri release uses Rust SQLite; skip the Electron-only native addon build.
+      - run: npm ci --ignore-scripts
       - name: Verify release version
         run: node -e "if (process.env.GITHUB_REF_NAME !== 'v' + require('./package.json').version) { console.error('Tag must match package.json version'); process.exit(1) }"
       - name: Build and publish Windows installer
