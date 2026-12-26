@@ -79,9 +79,12 @@ window.studyflow = {
   },
   window: {
     control: (action: 'minimize' | 'toggle-maximize' | 'close') => {
-      if (action === 'minimize') void windowApi.minimize();
-      else if (action === 'toggle-maximize') void windowApi.toggleMaximize();
-      else void windowApi.close();
+      const operation = action === 'minimize'
+        ? windowApi.minimize()
+        : action === 'toggle-maximize'
+          ? windowApi.toggleMaximize()
+          : windowApi.close();
+      void operation.catch(error => console.error(`Could not ${action} the StudyFlow window.`, error));
     },
     onMaximized: (callback: (maximized: boolean) => void) => {
       let active = true;
