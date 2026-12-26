@@ -10,7 +10,7 @@ StudyFlow is a local-first Windows study tracker. Subjects, tasks, focus session
 4. Run `npm test`, `npm run typecheck`, and `cargo test --manifest-path src-tauri/Cargo.toml` before packaging.
 5. Run `npm run tauri:exe` to build the standalone release executable without an installer, or `npm run dist` to create the Windows NSIS installer.
 
-The Rust backend uses SQLite at `%APPDATA%/studyflow/studyflow.sqlite`, the same location as the existing Electron app. Use Settings → Back up database to choose a backup location. To run the legacy Electron shell during migration, use `npm run dev:electron`; its installer command remains `npm run dist:electron`.
+The Rust backend uses SQLite at `%APPDATA%/studyflow/studyflow.sqlite`, preserving the existing local database path. Use Settings → Back up database to choose a backup location.
 
 ## Social features and shared accounts
 
@@ -28,9 +28,9 @@ The personal timer, subjects, tasks, notes, flashcard decks, planner, analytics 
 
 The Tauri release reads the Supabase URL and public anon/publishable key at build time. Packaged users do not need to configure either value. Never expose a Supabase secret/service-role key in the desktop app.
 
-## Automatic Windows updates
+## Windows updates
 
-The current Tauri build does not yet install updates in-app. Until updater signing is configured, users must install each new NSIS release manually. Tauri requires a signing key for updates; keep the private key outside the repository and store it as a protected GitHub Actions secret before enabling updater artifacts. For a release, update `version` in `package.json`, `package-lock.json`, and `src-tauri/tauri.conf.json`, create a matching `v<version>` tag, and push the tag. The GitHub Actions workflow builds and publishes the NSIS installer. Set the repository Actions variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` before publishing; the latter is the client-safe public key. Never add `.env.local` to Git.
+Users install new NSIS releases manually; in-app updates are not configured. For a release, keep the versions in `package.json`, `package-lock.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json` in sync, create a matching `v<version>` tag, and push the tag. GitHub Actions builds and publishes the NSIS installer. The repository Actions variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are already configured; the latter is the client-safe public key. Never add `.env.local` to Git.
 
 ## Notes
 

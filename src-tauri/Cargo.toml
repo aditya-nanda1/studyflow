@@ -1,6 +1,6 @@
 [package]
 name = "studyflow"
-version = "1.0.7"
+version = "1.0.8"
 description = "StudyFlow desktop study tracker"
 authors = ["StudyFlow"]
 license = "MIT"

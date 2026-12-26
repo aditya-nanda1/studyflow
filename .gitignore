@@ -1,11 +1,8 @@
 node_modules/
 dist/
-dist-electron/
-release/
 .env.local
 .build-profile/
 .studyflow-tauri-dev/
-.electron-gyp/
 *.tsbuildinfo
 *.sqlite-wal
 *.sqlite-shm

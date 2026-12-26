@@ -1,28 +1,22 @@
 {
   "name": "studyflow",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "private": true,
   "description": "Local-first student productivity desktop application",
   "repository": {
     "type": "git",
     "url": "https://github.com/aditya-nanda1/studyflow.git"
   },
-  "main": "dist-electron/main.js",
   "scripts": {
     "dev": "tauri dev",
     "dev:web": "vite --host 127.0.0.1 --port 5181 --strictPort",
-    "dev:electron": "node scripts/dev.mjs",
-    "build:electron": "tsc -p electron/tsconfig.json",
-    "rebuild:native": "electron-builder install-app-deps",
     "build:web": "tsc -b && vite build",
     "build": "npm run build:web",
     "start": "tauri dev",
-    "start:electron": "electron .",
     "tauri:build": "tauri build",
     "tauri:exe": "tauri build --no-bundle",
     "test": "node --test tests/*.test.mjs",
     "dist": "tauri build",
-    "dist:electron": "npm run build:web && npm run build:electron && electron-builder --win nsis",
     "typecheck": "tsc -b --pretty"
   },
   "dependencies": {
@@ -31,67 +25,20 @@
     "@tauri-apps/plugin-deep-link": "^2.6.3",
     "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-notification": "^2.8.1",
-    "@vitejs/plugin-react": "^4.3.4",
-    "better-sqlite3": "^13.2.0",
     "date-fns": "^4.1.0",
-    "electron-updater": "^6.8.11",
     "framer-motion": "^12.6.2",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "recharts": "^2.15.1",
-    "zod": "^4.6.7",
     "zustand": "^5.0.3"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.1",
-    "@tauri-apps/plugin-updater": "^2.14.1",
-    "@types/better-sqlite3": "^7.6.12",
-    "@types/node": "^22.13.10",
+    "@vitejs/plugin-react": "^4.3.4",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
-    "concurrently": "^9.1.2",
-    "cross-env": "^7.0.3",
-    "electron": "^45.8.2",
-    "electron-builder": "^26.18.0",
     "typescript": "^5.7.3",
-    "vite": "^6.2.2",
-    "wait-on": "^8.0.3"
-  },
-  "build": {
-    "appId": "co.studyflow.desktop",
-    "productName": "StudyFlow",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "dist/**/*",
-      "dist-electron/**/*",
-      "assets/**/*",
-      "package.json"
-    ],
-    "win": {
-      "target": "nsis",
-      "icon": "assets/studyflow.ico"
-    },
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "aditya-nanda1",
-        "repo": "studyflow"
-      }
-    ],
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
-    }
-  },
-  "overrides": {
-    "minimatch": "^11.0.27",
-    "tar": "^8.2.1",
-    "semver": "^7.8.6",
-    "electron-updater": {
-      "semver": "^7.8.6"
-    }
+    "vite": "^6.2.2"
   }
 }

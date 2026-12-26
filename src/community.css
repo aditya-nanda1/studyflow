@@ -428,7 +428,7 @@ button:not([class]):hover{background:#252e38;border-color:#465463}
 .app>.sidebar-toggle{top:23px;}
 /* Preserve a genuinely expanded sidebar at narrow window sizes. */
 @media(max-width:780px){.sidebar:not(.collapsed){width:238px!important;min-width:238px!important;}.sidebar:not(.collapsed) .brand>b,.sidebar:not(.collapsed) .workspace>span:nth-child(2),.sidebar:not(.collapsed) nav button{display:flex!important;}.sidebar:not(.collapsed) .brand>b{display:block!important;}}
-/* Cut a clickable control out of the Electron titlebar drag region. */
+/* Keep clickable controls outside the custom titlebar drag region. */
 .app>.sidebar-toggle{-webkit-app-region:no-drag!important;pointer-events:auto!important;user-select:none;cursor:pointer;z-index:1000;}
 /* Center the shell toggle vertically on the sidebar edge, clear of the draggable title strip. */
 .app>.sidebar-toggle{top:50%;transform:translateY(-50%);}

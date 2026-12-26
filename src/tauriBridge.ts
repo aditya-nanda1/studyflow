@@ -59,10 +59,6 @@ window.studyflow = {
   },
   focusTemplates: { get: () => call('focus-templates:get'), save: (templates: unknown[]) => call('focus-templates:save', { templates }) },
   timerState: { get: () => call('timer-state:get'), save: (state: unknown) => call('timer-state:save', { state }) },
-  updates: {
-    check: async () => ({ status: 'error', message: 'Tauri release signing and updater publishing still need to be configured.' }),
-    onStatus: () => () => undefined,
-  },
   backup: async () => {
     const target = await save({ defaultPath: 'studyflow-backup.sqlite', filters: [{ name: 'SQLite database', extensions: ['sqlite'] }] });
     if (!target) return false;

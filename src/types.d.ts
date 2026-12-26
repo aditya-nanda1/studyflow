@@ -9,5 +9,5 @@ declare global { interface Window { studyflow: {
  decks:{list:()=>Promise<any[]>;create:StudyflowOperation;update:StudyflowOperation;delete:(id:number)=>Promise<any>};
  cards:{list:(deckId:number)=>Promise<any[]>;create:StudyflowOperation;update:StudyflowOperation;review:(id:number,correct:boolean)=>Promise<any>;delete:(id:number)=>Promise<any>};
  plans:{list:()=>Promise<any[]>;create:StudyflowOperation;update:StudyflowOperation;delete:(id:number)=>Promise<any>};
-  focusTemplates:{get:()=>Promise<string>;save:(templates:unknown[])=>Promise<any>};timerState:{get:()=>Promise<string|null>;save:(state:unknown)=>Promise<any>};updates:{check:()=>Promise<{status:string;message?:string}>;onStatus:(callback:(state:{status:string;version?:string;percent?:number;message?:string})=>void)=>()=>void};
+  focusTemplates:{get:()=>Promise<string>;save:(templates:unknown[])=>Promise<any>};timerState:{get:()=>Promise<string|null>;save:(state:unknown)=>Promise<any>};
  } } }
